@@ -15,13 +15,11 @@ export const linkCardPlugin = defineMdastPlugin({
   name: 'link-card',
   async paragraph(node, _context) {
     const children = node.children as RootContent[]
-    if (children.length !== 1) return
-    if (children[0].type !== 'link') return
+    if ((children.length !== 1) || (children[0].type !== 'link')) return
 
     const link = children[0]
     const [firstChild] = link.children
-    if (link.children.length !== 1 || firstChild?.type !== 'text') return
-    if ((firstChild).value !== link.url) return
+    if (link.children.length !== 1 || firstChild?.type !== 'text' || ((firstChild).value !== link.url)) return
 
     const href = link.url
     let origin: string
@@ -39,7 +37,9 @@ export const linkCardPlugin = defineMdastPlugin({
     let ogImageUrl: string | undefined
 
     try {
-      const response = await fetch(href, { signal: AbortSignal.timeout(5000) })
+      const response = await fetch(href, {
+        signal: AbortSignal.timeout(5000),
+      })
       if (!response.ok) return
       const contentType = response.headers.get('content-type') ?? ''
       if (!contentType.includes('text/html') && !contentType.includes('application/xhtml+xml')) return

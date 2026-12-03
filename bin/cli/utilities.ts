@@ -26,10 +26,9 @@ export async function getExistingSlugs(directory: string) {
         return []
       }
     }
-    if (item.isFile() && item.name.endsWith('.md')) {
-      return item.name.replace('.md', '')
-    }
-    return []
+    return item.isFile() && item.name.endsWith('.md')
+      ? item.name.replace('.md', '')
+      : []
   }))
   return slugs
 }
