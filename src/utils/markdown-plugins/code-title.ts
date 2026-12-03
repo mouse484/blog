@@ -11,10 +11,12 @@ export const codeTitlePlugin = defineMdastPlugin({
     const lang = node.lang.slice(0, colonIndex)
     const title = node.lang.slice(colonIndex + 1)
 
-    context.setProperty(node, 'lang', lang)
-    if (title.length > 0) {
-      const meta = node.meta === null ? '' : `${node.meta} `
-      context.setProperty(node, 'meta', `${meta}title="${title}"`)
-    }
+    context.setField(node, 'lang', lang)
+    if (title.length === 0) return
+
+    const meta = node.meta === null
+      ? ''
+      : `${node.meta} `
+    context.setField(node, 'meta', `${meta}title="${title}"`)
   },
 })

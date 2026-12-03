@@ -8,7 +8,9 @@ import { baseFromtmatter, BLOG_DIRECTORY, getExistingSlugs } from './utilities.t
 
 export async function createPost(slug: string, options: { directory?: boolean }) {
   const isDirectory = options.directory
-  const filePath = isDirectory ? `${slug}/index.md` : `${slug}.md`
+  const filePath = isDirectory
+    ? `${slug}/index.md`
+    : `${slug}.md`
   const fullPath = path.join(BLOG_DIRECTORY, filePath)
   const directoryPath = path.dirname(fullPath)
 
