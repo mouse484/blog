@@ -41,7 +41,7 @@
     "lefthook": "2.2.4",
     "remark-frontmatter": "5.0.0",
     "stylelint": "18.1.0",
-    "vitest": "4.1.12",
+    "vitest": "5.1.2",
     "wrangler": "4.169.1",
     "yaml": "2.9.1"
   }
