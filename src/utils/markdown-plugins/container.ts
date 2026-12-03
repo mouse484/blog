@@ -85,7 +85,9 @@ export const containerHastPlugin = defineHastPlugin({
               viewBox: '0 0 24 24',
               className: ['icon'],
             },
-            children: [{ type: 'raw', value: iconBody }],
+            children: [
+              { type: 'raw', value: iconBody },
+            ],
           })
         }
       }
@@ -98,7 +100,9 @@ export const containerHastPlugin = defineHastPlugin({
         newChildren.push({
           type: 'element',
           tagName: 'span',
-          properties: { className: ['header'] },
+          properties: {
+            className: ['header'],
+          },
           children: headerChildren,
         })
       }

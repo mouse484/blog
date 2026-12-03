@@ -9,7 +9,9 @@ interface Props {
 const { posts } = Astro.props
 
 const sortedPosts = posts.sort((a, b) => {
-  return (a.data.createdAt ?? 0) > (b.data.createdAt ?? 0) ? -1 : 1
+  return (a.data.createdAt ?? 0) > (b.data.createdAt ?? 0)
+? -1
+: 1
 })
 ---
 

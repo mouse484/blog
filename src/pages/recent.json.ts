@@ -6,7 +6,9 @@ export const GET: APIRoute = async (context) => {
   const blogCollection = await getCollection('blog')
   const blog = blogCollection
     .toSorted((a, b) => {
-      return (a.data.createdAt ?? 0) > (b.data.createdAt ?? 0) ? -1 : 1
+      return (a.data.createdAt ?? 0) > (b.data.createdAt ?? 0)
+        ? -1
+        : 1
     })
     .slice(0, 5)
     .map(post => ({

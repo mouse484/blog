@@ -11,6 +11,7 @@ import { containerHastPlugin, containerMdastPlugin } from './src/utils/markdown-
 import { linkCardPlugin } from './src/utils/markdown-plugins/link-card'
 
 // https://astro.build/config
+// eslint-disable-next-line unicorn/no-top-level-side-effects -- The framework loads this config via its factory.
 export default defineConfig({
   site: 'https://blog.mousedev.page',
   markdown: {

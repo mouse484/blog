@@ -14,7 +14,10 @@ const defaultHtml = `<html><head>
 
 beforeEach(() => {
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-    new Response(defaultHtml, { status: 200, headers: { 'Content-Type': 'text/html' } }),
+    new Response(defaultHtml, {
+      status: 200,
+      headers: { 'Content-Type': 'text/html' },
+    }),
   )
 })
 
@@ -31,20 +34,30 @@ function mockParse(options: {
   vi.mocked(parse).mockReturnValue({
     querySelector: (sel: string) => {
       if (sel === 'title') {
-        return options.title === undefined ? undefined : { textContent: options.title }
+        return options.title === undefined
+          ? undefined
+          : { textContent: options.title }
       }
       if (sel === 'link[rel="icon"]') {
-        return options.favicon === undefined ? undefined : { getAttribute: () => options.favicon }
+        return options.favicon === undefined
+          ? undefined
+          : {
+              getAttribute: () => options.favicon,
+            }
       }
       if (sel === 'meta[name="description"]') {
         return options.description === undefined
           ? undefined
-          : { getAttribute: () => options.description }
+          : {
+              getAttribute: () => options.description,
+            }
       }
       if (sel === 'meta[property="og:image"]') {
         return options.ogImage === undefined
           ? undefined
-          : { getAttribute: () => options.ogImage }
+          : {
+              getAttribute: () => options.ogImage,
+            }
       }
     },
   } as ReturnType<typeof parse>)
