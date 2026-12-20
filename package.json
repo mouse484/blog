@@ -31,7 +31,7 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "@mouse_484/eslint-config": "5.11.47",
+    "@mouse_484/eslint-config": "5.11.48",
     "@mouse_484/stylelint-config": "2.0.3",
     "@types/mdast": "4.0.4",
     "commander": "15.1.0",
