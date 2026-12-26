@@ -40,7 +40,7 @@
     "eslint-plugin-format": "2.0.1",
     "lefthook": "2.3.3",
     "remark-frontmatter": "5.0.0",
-    "stylelint": "18.2.0",
+    "stylelint": "18.3.0",
     "vitest": "5.1.2",
     "wrangler": "4.177.0",
     "yaml": "2.9.1"
